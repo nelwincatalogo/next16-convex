@@ -1,7 +1,6 @@
 import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ConvexAuthNextjsServerProvider } from "@convex-dev/auth/nextjs/server";
 
 import { Toaster } from "@/components/ui/toast";
 import { siteConfig } from "@/config/site";
@@ -43,19 +42,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <ConvexAuthNextjsServerProvider>
-      <html
-        lang="en"
-        className={cn(geistSans.variable, geistMono.variable, "font-sans antialiased")}
-      >
-        <body>
-          <ConvexClientProvider>
-            <Toaster>
-              <ViewTransition>{children}</ViewTransition>
-            </Toaster>
-          </ConvexClientProvider>
-        </body>
-      </html>
-    </ConvexAuthNextjsServerProvider>
+    <html lang="en" className={cn(geistSans.variable, geistMono.variable, "font-sans antialiased")}>
+      <body>
+        <ConvexClientProvider>
+          <Toaster>
+            <ViewTransition>{children}</ViewTransition>
+          </Toaster>
+        </ConvexClientProvider>
+      </body>
+    </html>
   );
 }
