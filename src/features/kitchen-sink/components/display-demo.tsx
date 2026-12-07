@@ -37,7 +37,7 @@ export function DisplayDemo() {
             <CardDescription>Deploy in one click.</CardDescription>
           </CardHeader>
           <CardContent>
-            <Progress value={66} />
+            <Progress value={66} aria-label="Deploy progress" />
           </CardContent>
           <CardFooter>
             <Button className="w-full">Deploy</Button>

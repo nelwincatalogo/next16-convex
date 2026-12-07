@@ -3,7 +3,10 @@ import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group";
 
-export function InputPassword({ type = "password", ...props }: React.ComponentProps<"input">) {
+export function InputPassword({
+  type = "password",
+  ...props
+}: React.ComponentProps<typeof InputGroupInput>) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (

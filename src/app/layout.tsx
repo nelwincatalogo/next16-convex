@@ -6,7 +6,6 @@ import { ConvexAuthNextjsServerProvider } from "@convex-dev/auth/nextjs/server";
 import { Toaster } from "@/components/ui/toast";
 import { siteConfig } from "@/config/site";
 import { ConvexClientProvider } from "@/core/providers/convex-provider";
-import { UiProviders } from "@/core/providers/ui-providers";
 import { env } from "@/env";
 import { cn } from "@/lib/utils";
 
@@ -51,11 +50,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       >
         <body>
           <ConvexClientProvider>
-            <UiProviders>
-              <Toaster>
-                <ViewTransition>{children}</ViewTransition>
-              </Toaster>
-            </UiProviders>
+            <Toaster>
+              <ViewTransition>{children}</ViewTransition>
+            </Toaster>
           </ConvexClientProvider>
         </body>
       </html>

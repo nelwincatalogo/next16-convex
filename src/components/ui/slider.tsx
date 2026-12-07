@@ -1,6 +1,12 @@
-import { Slider as SliderPrimitive } from "@base-ui/react/slider";
-
-import { cn } from "@/lib/utils";
+import * as React from "react";
+import {
+  SliderControl,
+  SliderIndicator,
+  Slider as SliderRoot,
+  SliderThumb,
+  SliderTrack,
+} from "@ui-sdk/react/slider";
+import { cn } from "cn";
 
 function Slider({
   className,
@@ -8,44 +14,38 @@ function Slider({
   value,
   min = 0,
   max = 100,
+  thumbLabels,
   ...props
-}: SliderPrimitive.Root.Props) {
-  const _values = Array.isArray(value)
-    ? value
-    : Array.isArray(defaultValue)
-      ? defaultValue
-      : [min, max];
+}: React.ComponentProps<typeof SliderRoot> & {
+  /** Accessible name for each thumb, in order. Required for a labelled slider. */
+  thumbLabels?: string[];
+}) {
+  const current = value ?? defaultValue;
+  const thumbCount = Array.isArray(current) ? current.length : 1;
 
   return (
-    <SliderPrimitive.Root
+    <SliderRoot
       className={cn("data-horizontal:w-full data-vertical:h-full", className)}
-      data-slot="slider"
       defaultValue={defaultValue}
       value={value}
       min={min}
       max={max}
-      thumbAlignment="edge"
       {...props}
     >
-      <SliderPrimitive.Control className="relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col">
-        <SliderPrimitive.Track
-          data-slot="slider-track"
-          className="relative grow overflow-hidden rounded-full bg-muted select-none data-horizontal:h-1.5 data-horizontal:w-full data-vertical:h-full data-vertical:w-1.5"
-        >
-          <SliderPrimitive.Indicator
-            data-slot="slider-range"
-            className="bg-primary select-none data-horizontal:h-full data-vertical:w-full"
-          />
-        </SliderPrimitive.Track>
-        {Array.from({ length: _values.length }, (_, index) => (
-          <SliderPrimitive.Thumb
-            data-slot="slider-thumb"
+      <SliderControl className="relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col">
+        <SliderTrack className="relative grow overflow-hidden rounded-full bg-muted select-none data-horizontal:h-1.5 data-horizontal:w-full data-vertical:h-full data-vertical:w-1.5">
+          <SliderIndicator className="bg-primary select-none data-horizontal:h-full data-vertical:w-full" />
+        </SliderTrack>
+        {Array.from({ length: thumbCount }, (_, index) => (
+          <SliderThumb
             key={index}
+            index={index}
+            aria-label={thumbLabels?.[index]}
             className="block size-4 shrink-0 rounded-full border border-primary bg-white shadow-sm ring-ring/50 transition-[color,box-shadow] select-none hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
           />
         ))}
-      </SliderPrimitive.Control>
-    </SliderPrimitive.Root>
+      </SliderControl>
+    </SliderRoot>
   );
 }
 
