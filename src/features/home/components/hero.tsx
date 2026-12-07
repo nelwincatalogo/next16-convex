@@ -11,7 +11,7 @@ export function Hero() {
       </p>
       <div className="flex gap-3">
         <Button>Get started</Button>
-        <Button variant="outline" nativeButton={false} render={<Link href="/kitchen-sink" />}>
+        <Button variant="outline" render={<Link href="/kitchen-sink" />}>
           Kitchen sink
         </Button>
       </div>

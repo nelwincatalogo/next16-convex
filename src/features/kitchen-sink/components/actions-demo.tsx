@@ -31,7 +31,7 @@ export function ActionsDemo() {
             key={type}
             variant="outline"
             className="capitalize"
-            onClick={() => toast.add({ type, title, description })}
+            onClick={() => toast(title, { type, description })}
           >
             {type}
           </Button>
