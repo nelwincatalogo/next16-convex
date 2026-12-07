@@ -32,12 +32,12 @@ pnpm dev
 
 ## Scripts
 
-| Script               | What                                                       |
-| -------------------- | ---------------------------------------------------------- |
-| `pnpm lint`          | oxlint (unused imports = error)                            |
-| `pnpm lint:fix`      | oxlint --fix + Prettier (sorts imports & Tailwind classes) |
-| `pnpm format:check`  | Prettier check                                             |
-| `pnpm typecheck`     | tsc                                                        |
+| Script              | What                                                       |
+| ------------------- | ---------------------------------------------------------- |
+| `pnpm lint`         | oxlint (unused imports = error)                            |
+| `pnpm lint:fix`     | oxlint --fix + Prettier (sorts imports & Tailwind classes) |
+| `pnpm format:check` | Prettier check                                             |
+| `pnpm typecheck`    | tsc                                                        |
 
 ## Structure
 
