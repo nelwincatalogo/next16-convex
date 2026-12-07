@@ -31,7 +31,7 @@ export function FormDemo() {
           <Textarea id="ks-bio" placeholder="Tell us about yourself" />
         </div>
         <Select items={FRAMEWORKS}>
-          <SelectTrigger className="w-full">
+          <SelectTrigger className="w-full" aria-label="Framework">
             <SelectValue placeholder="Pick a framework" />
           </SelectTrigger>
           <SelectContent>
@@ -56,7 +56,7 @@ export function FormDemo() {
             <RadioGroupItem value="dark" /> Dark
           </Label>
         </RadioGroup>
-        <Slider defaultValue={40} />
+        <Slider defaultValue={40} thumbLabels={["Volume"]} />
       </div>
     </Section>
   );

@@ -14,13 +14,14 @@ function Slider({
   value,
   min = 0,
   max = 100,
+  thumbLabels,
   ...props
-}: React.ComponentProps<typeof SliderRoot>) {
-  const _values = Array.isArray(value)
-    ? value
-    : Array.isArray(defaultValue)
-      ? defaultValue
-      : [min, max];
+}: React.ComponentProps<typeof SliderRoot> & {
+  /** Accessible name for each thumb, in order. Required for a labelled slider. */
+  thumbLabels?: string[];
+}) {
+  const current = value ?? defaultValue;
+  const thumbCount = Array.isArray(current) ? current.length : 1;
 
   return (
     <SliderRoot
@@ -35,9 +36,11 @@ function Slider({
         <SliderTrack className="relative grow overflow-hidden rounded-full bg-muted select-none data-horizontal:h-1.5 data-horizontal:w-full data-vertical:h-full data-vertical:w-1.5">
           <SliderIndicator className="bg-primary select-none data-horizontal:h-full data-vertical:w-full" />
         </SliderTrack>
-        {Array.from({ length: _values.length }, (_, index) => (
+        {Array.from({ length: thumbCount }, (_, index) => (
           <SliderThumb
             key={index}
+            index={index}
+            aria-label={thumbLabels?.[index]}
             className="block size-4 shrink-0 rounded-full border border-primary bg-white shadow-sm ring-ring/50 transition-[color,box-shadow] select-none hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
           />
         ))}
