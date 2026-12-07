@@ -1,17 +1,24 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useAuthActions } from "@convex-dev/auth/react";
+import { DEFAULT_MIN_PASSWORD_LENGTH } from "@convex-dev/auth/methods/username-password";
+import { useSignUpWithUsernamePassword } from "@convex-dev/auth/methods/username-password/react";
+import { api } from "@convex/_generated/api";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type Resolver } from "react-hook-form";
 import { z } from "zod";
 
+import { getAuthErrorMessage } from "../utils/auth-errors";
+
+export const PASSWORD_MIN_LENGTH = DEFAULT_MIN_PASSWORD_LENGTH;
+
 const signupFormSchema = z
   .object({
-    fullName: z.string().min(2, "Full name must be at least 2 characters"),
-    email: z.string().email("Enter a valid email address"),
-    password: z.string().min(8, "Password must be at least 8 characters"),
-    confirmPassword: z.string().min(8, "Confirm your password"),
+    username: z.string().min(1, "Choose a username"),
+    password: z
+      .string()
+      .min(PASSWORD_MIN_LENGTH, `Password must be at least ${PASSWORD_MIN_LENGTH} characters`),
+    confirmPassword: z.string().min(1, "Confirm your password"),
   })
   .refine((values) => values.password === values.confirmPassword, {
     message: "Passwords do not match",
@@ -26,30 +33,23 @@ export type SignupFormValues = z.infer<typeof signupFormSchema>;
 
 export function useSignupForm() {
   const router = useRouter();
-  const { signIn } = useAuthActions();
+  const { signUp } = useSignUpWithUsernamePassword(api.auth);
   const form = useForm<SignupFormValues>({
     resolver: signupResolver,
     mode: "onChange",
   });
 
-  async function onSubmit(values: SignupFormValues) {
+  async function onSubmit({ username, password }: SignupFormValues) {
     form.clearErrors("root");
 
-    const formData = new FormData();
-    formData.set("flow", "signUp");
-    formData.set("email", values.email);
-    formData.set("password", values.password);
-    formData.set("fullName", values.fullName);
-    formData.set("name", values.fullName);
+    const result = await signUp({ username, password });
 
-    try {
-      await signIn("password", formData);
+    if (result.status === "complete") {
       router.push("/dashboard");
-    } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Unable to sign up. Please try again.";
-      form.setError("root", { message });
+      return;
     }
+
+    form.setError("root", { message: getAuthErrorMessage(result.userError) });
   }
 
   return {

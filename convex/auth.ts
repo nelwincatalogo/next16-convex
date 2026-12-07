@@ -1,29 +1,16 @@
-import { Password } from "@convex-dev/auth/providers/Password";
-import { convexAuth } from "@convex-dev/auth/server";
+import { setupUsernamePassword } from "@convex-dev/auth/methods/username-password/server";
+import { setupConvexAuth } from "@convex-dev/auth/server";
 
-import type { DataModel } from "./_generated/dataModel";
+import { components, internal } from "./_generated/api";
 
-export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
-  providers: [
-    Password<DataModel>({
-      profile(params) {
-        if (typeof params.email !== "string") {
-          throw new Error("Email is required");
-        }
+const auth = setupConvexAuth({ component: components.auth });
 
-        const email = params.email.trim().toLowerCase();
-        const name =
-          typeof params.fullName === "string"
-            ? params.fullName.trim()
-            : typeof params.name === "string"
-              ? params.name.trim()
-              : undefined;
+export const { signOut, refreshSession, isAuthenticated } = auth;
 
-        return {
-          name: name || undefined,
-          email,
-        };
-      },
-    }),
-  ],
-});
+export const { signUpWithUsernamePassword, signInWithUsernamePassword, changePassword } =
+  setupUsernamePassword(auth, {
+    component: components.authPassword,
+    usernameComponent: components.authUsername,
+  }).attachUserCallbacks({
+    createUser: internal.users.createUser,
+  });

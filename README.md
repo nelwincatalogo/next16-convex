@@ -83,23 +83,18 @@ pnpm convex:dashboard # open the Convex dashboard
 
 - Backend lives in `convex/`, one folder per module: `convex/<module>/{schema,queries,mutations}.ts`. Register each table in `convex/schema.ts`.
 - Import the generated API via `@convex/_generated/api`.
-- Provider: `src/core/providers/convex-provider.tsx`.
+- Provider: `ConvexAuthNextjsServerProvider` in `src/app/layout.tsx` (also provides the Convex client).
 - Example: `src/features/todo` (hook = logic, view = UI) at `/todo`.
 
-## Auth (Convex Auth — password)
+## Auth (Convex Auth v2 — username + password)
 
-Routes: `/sign-in`, `/sign-up`, `/forgot-password`, `/dashboard`.
+Routes: `/sign-in`, `/sign-up`, `/dashboard`. `/dashboard` and `/todo` need a session.
 
-- Backend: `convex/auth.ts` (Password provider), `convex/auth.config.ts`, `convex/http.ts`, `authTables` in `convex/schema.ts`.
+- Backend: `convex/convex.config.ts` (auth components), `convex/auth.ts` (username + password), `convex/auth.config.ts`, `convex/users.ts` (`createUser`), `users` table in `convex/schema.ts`.
+- Next.js: `src/lib/serverAuth.ts` (route handler config), `src/lib/convexAuth.tsx` (server provider and proxy helpers), `src/proxy.ts` (route protection), `src/app/auth/*` (sign-in, refresh and sign-out handlers).
 - Frontend: `src/features/auth` (hooks = logic, components = UI).
 
-On a new Convex deployment, set the auth env vars once:
-
-```bash
-npx @convex-dev/auth --web-server-url http://localhost:3000
-```
-
-This sets `SITE_URL`, `JWT_PRIVATE_KEY` and `JWKS` on the deployment.
+No auth env vars are needed: v2 signs tokens with the deployment's own key.
 
 ## Deploy (Docker / Coolify)
 
@@ -110,8 +105,7 @@ The image builds the Next.js frontend only. `convex/` is deployed separately, by
 Prod checklist:
 
 1. Deploy the backend first: `pnpm deploy:convex`. It pushes functions and schema to the prod deployment, and needs `npx convex login` or `CONVEX_DEPLOY_KEY` set. Run it before redeploying Coolify whenever `convex/` changes.
-2. Set the prod auth env once: `npx @convex-dev/auth --prod --web-server-url https://your-domain`. This sets `SITE_URL`, `JWT_PRIVATE_KEY` and `JWKS` on the prod deployment, so `SITE_URL` points at the production domain, not localhost.
-3. In Coolify: build pack **Dockerfile**, exposed port `3000`, and set both `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_CONVEX_URL` as **build** variables — both are inlined into the client bundle at build time. Use the **prod** Convex URL from the Convex dashboard, not the dev one in `.env.local`.
+2. In Coolify: build pack **Dockerfile**, exposed port `3000`, and set both `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_CONVEX_URL` as **build** variables — both are inlined into the client bundle at build time. Use the **prod** Convex URL from the Convex dashboard, not the dev one in `.env.local`.
 
 Local build/run:
 
