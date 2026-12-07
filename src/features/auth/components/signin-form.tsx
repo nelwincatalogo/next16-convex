@@ -58,21 +58,29 @@ export function SigninForm({ className, ...props }: React.ComponentProps<"div">)
                 Or continue with
               </FieldSeparator>
 
-              <Field data-invalid={!!errors.username}>
-                <FieldLabel htmlFor="username">Username</FieldLabel>
+              <Field data-invalid={!!errors.email}>
+                <FieldLabel htmlFor="email">Email</FieldLabel>
                 <Input
-                  id="username"
-                  type="text"
-                  placeholder="johndoe"
-                  autoComplete="username"
-                  aria-invalid={!!errors.username}
-                  {...form.register("username")}
+                  id="email"
+                  type="email"
+                  placeholder="m@example.com"
+                  autoComplete="email"
+                  aria-invalid={!!errors.email}
+                  {...form.register("email")}
                 />
-                <FieldError errors={[errors.username]} />
+                <FieldError errors={[errors.email]} />
               </Field>
 
               <Field data-invalid={!!errors.password}>
-                <FieldLabel htmlFor="password">Password</FieldLabel>
+                <div className="flex items-center">
+                  <FieldLabel htmlFor="password">Password</FieldLabel>
+                  <Link
+                    href="/forgot-password"
+                    className="ml-auto text-sm underline-offset-4 hover:underline"
+                  >
+                    Forgot your password?
+                  </Link>
+                </div>
                 <InputPassword
                   id="password"
                   placeholder="Password"

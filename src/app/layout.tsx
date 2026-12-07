@@ -1,11 +1,12 @@
-import { Suspense, ViewTransition } from "react";
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ConvexAuthNextjsServerProvider } from "@convex-dev/auth/nextjs/server";
 
 import { Toaster } from "@/components/ui/toast";
 import { siteConfig } from "@/config/site";
+import { ConvexClientProvider } from "@/core/providers/convex-provider";
 import { env } from "@/env";
-import { ConvexAuthNextjsServerProvider } from "@/lib/convexAuth";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
@@ -42,16 +43,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn(geistSans.variable, geistMono.variable, "font-sans antialiased")}>
-      <body>
-        <Suspense>
-          <ConvexAuthNextjsServerProvider>
+    <ConvexAuthNextjsServerProvider>
+      <html
+        lang="en"
+        className={cn(geistSans.variable, geistMono.variable, "font-sans antialiased")}
+      >
+        <body>
+          <ConvexClientProvider>
             <Toaster>
               <ViewTransition>{children}</ViewTransition>
             </Toaster>
-          </ConvexAuthNextjsServerProvider>
-        </Suspense>
-      </body>
-    </html>
+          </ConvexClientProvider>
+        </body>
+      </html>
+    </ConvexAuthNextjsServerProvider>
   );
 }

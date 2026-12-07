@@ -1,6 +1,8 @@
-import { convexAuthProvider } from "@convex-dev/auth/server";
-import type { AuthConfig } from "convex/server";
-
 export default {
-  providers: [convexAuthProvider()],
-} satisfies AuthConfig;
+  providers: [
+    {
+      domain: process.env.CONVEX_SITE_URL,
+      applicationID: "convex",
+    },
+  ],
+};

@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { InputPassword } from "@/components/ui/input-password";
-import { PASSWORD_MIN_LENGTH, useSignupForm } from "@/features/auth/hooks/use-signup-form";
+import { useSignupForm } from "@/features/auth/hooks/use-signup-form";
 import { cn } from "@/lib/utils";
 
 export function SignupForm({ className, ...props }: React.ComponentProps<"div">) {
@@ -19,22 +19,35 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
       <Card>
         <CardHeader className="text-center">
           <CardTitle className="text-xl">Create your account</CardTitle>
-          <CardDescription>Choose a username and password to create your account</CardDescription>
+          <CardDescription>Enter your email below to create your account</CardDescription>
         </CardHeader>
         <CardContent>
           <form noValidate onSubmit={onSubmit}>
             <FieldGroup>
-              <Field data-invalid={!!errors.username}>
-                <FieldLabel htmlFor="username">Username</FieldLabel>
+              <Field data-invalid={!!errors.fullName}>
+                <FieldLabel htmlFor="fullName">Full Name</FieldLabel>
                 <Input
-                  id="username"
+                  id="fullName"
                   type="text"
-                  placeholder="johndoe"
-                  autoComplete="username"
-                  aria-invalid={!!errors.username}
-                  {...form.register("username")}
+                  placeholder="John Doe"
+                  autoComplete="name"
+                  aria-invalid={!!errors.fullName}
+                  {...form.register("fullName")}
                 />
-                <FieldError errors={[errors.username]} />
+                <FieldError errors={[errors.fullName]} />
+              </Field>
+
+              <Field data-invalid={!!errors.email}>
+                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="m@example.com"
+                  autoComplete="email"
+                  aria-invalid={!!errors.email}
+                  {...form.register("email")}
+                />
+                <FieldError errors={[errors.email]} />
               </Field>
 
               <Field>
@@ -63,9 +76,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
                     <FieldError errors={[errors.confirmPassword]} />
                   </Field>
                 </div>
-                <FieldDescription>
-                  Must be at least {PASSWORD_MIN_LENGTH} characters long.
-                </FieldDescription>
+                <FieldDescription>Must be at least 8 characters long.</FieldDescription>
               </Field>
 
               <Field data-invalid={!!errors.root}>
